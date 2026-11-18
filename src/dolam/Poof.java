@@ -3,7 +3,6 @@ package dolam;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
-/* Le petit nuage qui apparaît quand un blob meurt. Il disparaît tout seul. */
 public class Poof {
     private final Anim anim;
     private double x;
@@ -16,7 +15,6 @@ public class Poof {
         this.y = y;
     }
 
-    /* Glisse avec le sol. Renvoie true quand l'animation est finie. */
     public boolean update(double dt) {
         x -= Config.BG_SPEED * dt;
         return anim.update(dt);

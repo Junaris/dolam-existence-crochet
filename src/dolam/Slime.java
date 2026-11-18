@@ -86,7 +86,6 @@ public class Slime {
         return Config.SLIME_POINTS[color];
     }
 
-        /* Crée le nuage de mort, de la couleur du blob, à sa place. */
     public Poof makePoof(BufferedImage[] poofSheets) {
         return new Poof(poofSheets[color], x,
             y + Config.POOF_OFFSET_Y * Config.SCALE);

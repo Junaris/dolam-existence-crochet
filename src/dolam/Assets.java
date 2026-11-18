@@ -9,7 +9,6 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-/* Charge toutes les images et la police une seule fois, au démarrage. */
 public class Assets {
     public final BufferedImage background;
     public final BufferedImage run;
@@ -63,7 +62,6 @@ public class Assets {
         return image;
     }
 
-    /* Réduit une image à une hauteur donnée, en douceur (pour les dessins). */
     private static BufferedImage resize(BufferedImage src, int height) {
         int width = src.getWidth() * height / src.getHeight();
         BufferedImage out = new BufferedImage(width, height,

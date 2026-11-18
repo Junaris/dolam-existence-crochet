@@ -5,7 +5,6 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
-/* Tout l'état du jeu, comme game_t en C, + le changement de scène. */
 public class Game {
     public enum SceneId { MENU, PLAY, PAUSE, GAME_OVER, REWARD }
 
@@ -52,7 +51,6 @@ public class Game {
             Config.BTN_H);
     }
 
-    /* Le tableau de scènes, exactement comme SCENES[game->scene] en C. */
     public void setScene(SceneId id) {
         current = id;
         scenes[id.ordinal()].enter();
@@ -87,7 +85,6 @@ public class Game {
         setScene(SceneId.PLAY);
     }
 
-    /* Tue le blob, ajoute ses points et pose son nuage de mort. */
     public void kill(Slime slime) {
         Poof poof = slime.makePoof(assets.poofs);
         int points = slime.kill();
@@ -110,12 +107,10 @@ public class Game {
         return Math.min(score / Config.REWARD_STEP, assets.icons.length);
     }
 
-    /* Fait avancer les nuages, et efface ceux qui ont fini. */
     public void updatePoofs(double dt) {
         poofs.removeIf(poof -> poof.update(dt));
     }
 
-    /* Dessine la partie : décor, blobs, nuages, perso, score, récompenses. */
     public void drawWorld(Graphics2D g) {
         background.draw(g);
         for (Slime slime : slimes)
