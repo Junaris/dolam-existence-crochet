@@ -64,7 +64,7 @@ public final class Config {
     public static final int ICON_SIZE = 48;
     public static final int ICON_X = 20;
     public static final int ICON_Y = 60;
-    public static final int ICON_GAP = 50;
+    public static final int ICON_GAP = 8;
     public static final int FULL_H = 500;
     public static final int FULL_Y = 10;
     public static final double REWARD_DELAY = 1.0;

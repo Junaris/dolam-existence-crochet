@@ -21,6 +21,8 @@ public class Hero {
     final int spinH;
     final int[] spinOrder;
     final double spinScale;
+    BufferedImage[] icons;
+    BufferedImage full;
 
     private Hero(String name, BufferedImage run, int runW, int[] runOrder,
         BufferedImage jump, int jumpW, BufferedImage attack, int attackW,
@@ -47,22 +49,28 @@ public class Hero {
         this.spinScale = spinScale;
     }
 
-    /* Crochet : course, laser. Pas encore d'image de saut (null). */
+    private Hero rewards(BufferedImage[] icons, BufferedImage full) {
+        this.icons = icons;
+        this.full = full;
+        return this;
+    }
+
     public static Hero crochet(Assets a) {
         return new Hero("CROCHET",
             a.run, 29, new int[] {0, 1, 2, 1, 3, 1, 4, 1},
             null, 0,
             a.laser, 88, 0.08, new int[] {47, 49, 85, 49, 47}, 26, 19, 21,
-            a.spin, 288, 384, new int[] {2, 3, 0, 1}, 0.375);
+            a.spin, 288, 384, new int[] {2, 3, 0, 1}, 0.375)
+            .rewards(a.crochetIcons, a.crochetFull);
     }
 
-    /* Junaris : course, saut, épées (3 images de charge sans dégâts). */
     public static Hero junaris(Assets a) {
         return new Hero("JUNARIS",
             a.junarisRun, 32, new int[] {0, 1, 2, 1},
             a.junarisJump, 34,
             a.junarisSpell, 110, 0.07,
             new int[] {0, 0, 0, 59, 81, 103, 103, 103, 83}, 24, 12, 24,
-            a.junarisSpin, 32, 48, null, 3.0);
+            a.junarisSpin, 32, 48, null, 3.0)
+            .rewards(a.junarisIcons, a.junarisFull);
     }
 }

@@ -10,6 +10,8 @@ public class SelectScene implements Scene {
     private static final int CARD_H = 320;
     private static final int CARD_Y = 140;
     private static final int GAP = 60;
+    private static final double SPIN_DELAY = 0.5;
+    private static final double ZOOM = 1.3;
 
     private final Game game;
     private final Anim[] previews;
@@ -19,8 +21,8 @@ public class SelectScene implements Scene {
         previews = new Anim[game.heroes.length];
         for (int i = 0; i < previews.length; i++) {
             Hero hero = game.heroes[i];
-            previews[i] = new Anim(hero.run, hero.runW, Config.PLAYER_H,
-                hero.runOrder, 0.12);
+            previews[i] = new Anim(hero.spin, hero.spinW, hero.spinH,
+                hero.spinOrder, SPIN_DELAY);
         }
     }
 
@@ -41,14 +43,16 @@ public class SelectScene implements Scene {
         g.drawImage(game.assets.menu, 0, 0, null);
         Draw.dark(g);
         g.setFont(game.titleFont.deriveFont(48f));
-        Draw.centeredText(g, "CHOISIS TA PERSO", 100);
+        Draw.centeredText(g, "CHOSE YOUR CHARACTER", 100);
         for (int i = 0; i < previews.length; i++)
             drawCard(g, i);
     }
 
     private void drawCard(Graphics2D g, int i) {
         int x = cardX(i);
-        double imgW = game.heroes[i].runW * Config.SCALE;
+        Hero hero = game.heroes[i];
+        double scale = hero.spinScale * ZOOM;
+        double imgW = hero.spinW * scale;
         FontMetrics metrics;
 
         g.setColor(new Color(240, 228, 205, 220));
@@ -57,11 +61,11 @@ public class SelectScene implements Scene {
         g.setStroke(new BasicStroke(4));
         g.drawRoundRect(x, CARD_Y, CARD_W, CARD_H, 24, 24);
         Draw.image(g, previews[i].current(), x + (CARD_W - imgW) / 2,
-            CARD_Y + 30, Config.SCALE);
+            CARD_Y + 30, scale);
         g.setFont(game.scoreFont);
         metrics = g.getFontMetrics();
-        Draw.text(g, game.heroes[i].name,
-            x + (CARD_W - metrics.stringWidth(game.heroes[i].name)) / 2,
+        Draw.text(g, hero.name,
+            x + (CARD_W - metrics.stringWidth(hero.name)) / 2,
             CARD_Y + CARD_H - 30);
     }
 

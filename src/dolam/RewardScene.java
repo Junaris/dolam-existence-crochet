@@ -1,6 +1,7 @@
 package dolam;
 
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 
 public class RewardScene implements Scene {
     private final Game game;
@@ -22,11 +23,12 @@ public class RewardScene implements Scene {
 
     @Override
     public void draw(Graphics2D g) {
-        int x = (Config.WIN_W - game.assets.full.getWidth()) / 2;
+        BufferedImage full = game.hero.full;
+        int x = (Config.WIN_W - full.getWidth()) / 2;
 
         game.drawWorld(g);
         Draw.dark(g);
-        g.drawImage(game.assets.full, x, Config.FULL_Y, null);
+        g.drawImage(full, x, Config.FULL_Y, null);
         g.setFont(game.titleFont);
         Draw.centeredText(g, "FIN DU JEU !", 580);
     }

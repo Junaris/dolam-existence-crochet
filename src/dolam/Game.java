@@ -111,11 +111,11 @@ public class Game {
     }
 
     private int fullScore() {
-        return Config.REWARD_STEP * assets.icons.length;
+        return Config.REWARD_STEP * hero.icons.length;
     }
 
     private int rewardCount() {
-        return Math.min(score / Config.REWARD_STEP, assets.icons.length);
+        return Math.min(score / Config.REWARD_STEP, hero.icons.length);
     }
 
     public void updatePoofs(double dt) {
@@ -133,10 +133,13 @@ public class Game {
     }
 
     public void drawHud(Graphics2D g) {
+        int x = Config.ICON_X;
+
         g.setFont(scoreFont);
         Draw.text(g, "SCORE : " + score, 20, 45);
-        for (int i = 0; i < rewardCount(); i++)
-            g.drawImage(assets.icons[i], Config.ICON_X + i * Config.ICON_GAP,
-                Config.ICON_Y, null);
+        for (int i = 0; i < rewardCount(); i++) {
+            g.drawImage(hero.icons[i], x, Config.ICON_Y, null);
+            x += hero.icons[i].getWidth() + Config.ICON_GAP;
+        }
     }
 }

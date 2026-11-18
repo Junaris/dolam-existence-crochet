@@ -10,6 +10,8 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 public class Assets {
+    private static final String JUNARIS = "content/Personnages/junaris/";
+
     public final BufferedImage background;
     public final BufferedImage run;
     public final BufferedImage laser;
@@ -27,8 +29,10 @@ public class Assets {
     public final BufferedImage resume;
     public final BufferedImage replay;
     public final BufferedImage menuButton;
-    public final BufferedImage[] icons;
-    public final BufferedImage full;
+    public final BufferedImage[] crochetIcons;
+    public final BufferedImage crochetFull;
+    public final BufferedImage[] junarisIcons;
+    public final BufferedImage junarisFull;
     public final BufferedImage icon;
     public final Font font;
 
@@ -37,10 +41,10 @@ public class Assets {
         run = load("content/Personnages/run.png");
         laser = load("content/Personnages/laser.png");
         spin = load("content/Personnages/sprite_0.png");
-        junarisRun = load("content/Personnages/junaris/junaris_run.png");
-        junarisJump = load("content/Personnages/junaris/junaris_special.png");
-        junarisSpell = load("content/Personnages/junaris/junaris_spell.png");
-        junarisSpin = load("content/Personnages/junaris/junaris_spin.png");
+        junarisRun = load(JUNARIS + "junaris_run.png");
+        junarisJump = load(JUNARIS + "junaris_special.png");
+        junarisSpell = load(JUNARIS + "junaris_spell.png");
+        junarisSpin = load(JUNARIS + "junaris_spin.png");
         for (int i = 0; i < slimes.length; i++) {
             slimes[i] = load("content/Bots/SLIMES" + i + ".png");
             poofs[i] = load("content/Bots/POOF" + i + ".png");
@@ -52,12 +56,18 @@ public class Assets {
         resume = load("content/buttons/resume.png");
         replay = load("content/buttons/replay.png");
         menuButton = load("content/buttons/menu.png");
-        icons = new BufferedImage[] {
+        crochetIcons = new BufferedImage[] {
             resize(load("content/Beer-1.png.png"), Config.ICON_SIZE),
             resize(load("content/Beer-2.png.png"), Config.ICON_SIZE),
             resize(load("content/emote.png"), Config.ICON_SIZE)
         };
-        full = resize(load("content/CROCHET.jpg"), Config.FULL_H);
+        crochetFull = resize(load("content/CROCHET.jpg"), Config.FULL_H);
+        junarisIcons = new BufferedImage[] {
+            resize(load(JUNARIS + "junaris_coins.png"), Config.ICON_SIZE),
+            resize(load(JUNARIS + "junaris_parrot.png"), Config.ICON_SIZE),
+            resize(load(JUNARIS + "junaris_emote.png"), Config.ICON_SIZE)
+        };
+        junarisFull = resize(load(JUNARIS + "junaris_full.jpg"), Config.FULL_H);
         icon = load("content/icon.png");
         font = Font.createFont(Font.TRUETYPE_FONT, new File("content/font.ttf"));
     }
