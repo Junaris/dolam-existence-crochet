@@ -40,6 +40,9 @@ public final class Config {
     public static final int SLIME_HIT_Y = 14;
     public static final int SLIME_HIT_W = 18;
     public static final int SLIME_HIT_H = 22;
+    public static final int POOF_SIZE = 32;
+    public static final double POOF_DELAY = 0.06;
+    public static final int POOF_OFFSET_Y = 9;
     public static final int[] SPAWN_CHANCE = {73, 5, 20, 2};
     public static final int[] SLIME_POINTS = {1, 5, 3, 10};
 

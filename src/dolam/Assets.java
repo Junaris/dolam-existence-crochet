@@ -9,12 +9,14 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+/* Charge toutes les images et la police une seule fois, au démarrage. */
 public class Assets {
     public final BufferedImage background;
     public final BufferedImage run;
     public final BufferedImage laser;
     public final BufferedImage spin;
     public final BufferedImage[] slimes = new BufferedImage[4];
+    public final BufferedImage[] poofs = new BufferedImage[4];
     public final BufferedImage menu;
     public final BufferedImage start;
     public final BufferedImage oops;
@@ -32,8 +34,10 @@ public class Assets {
         run = load("content/Personnages/run.png");
         laser = load("content/Personnages/laser.png");
         spin = load("content/Personnages/sprite_0.png");
-        for (int i = 0; i < slimes.length; i++)
+        for (int i = 0; i < slimes.length; i++) {
             slimes[i] = load("content/Bots/SLIMES" + i + ".png");
+            poofs[i] = load("content/Bots/POOF" + i + ".png");
+        }
         menu = load("content/header_home.png");
         start = load("content/START.png");
         oops = load("content/oops.png");
@@ -59,6 +63,7 @@ public class Assets {
         return image;
     }
 
+    /* Réduit une image à une hauteur donnée, en douceur (pour les dessins). */
     private static BufferedImage resize(BufferedImage src, int height) {
         int width = src.getWidth() * height / src.getHeight();
         BufferedImage out = new BufferedImage(width, height,

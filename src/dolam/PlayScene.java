@@ -23,6 +23,7 @@ public class PlayScene implements Scene {
         game.speed = getSpeed(game.playTime);
         game.background.update(dt * game.speed);
         game.player.update(dt);
+        game.updatePoofs(dt);
         laserHits();
         for (Slime slime : game.slimes) {
             slime.update(dt * game.speed);
