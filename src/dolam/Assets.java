@@ -14,6 +14,10 @@ public class Assets {
     public final BufferedImage run;
     public final BufferedImage laser;
     public final BufferedImage spin;
+    public final BufferedImage junarisRun;
+    public final BufferedImage junarisJump;
+    public final BufferedImage junarisSpell;
+    public final BufferedImage junarisSpin;
     public final BufferedImage[] slimes = new BufferedImage[4];
     public final BufferedImage[] poofs = new BufferedImage[4];
     public final BufferedImage menu;
@@ -33,6 +37,10 @@ public class Assets {
         run = load("content/Personnages/run.png");
         laser = load("content/Personnages/laser.png");
         spin = load("content/Personnages/sprite_0.png");
+        junarisRun = load("content/Personnages/junaris/junaris_run.png");
+        junarisJump = load("content/Personnages/junaris/junaris_special.png");
+        junarisSpell = load("content/Personnages/junaris/junaris_spell.png");
+        junarisSpin = load("content/Personnages/junaris/junaris_spin.png");
         for (int i = 0; i < slimes.length; i++) {
             slimes[i] = load("content/Bots/SLIMES" + i + ".png");
             poofs[i] = load("content/Bots/POOF" + i + ".png");

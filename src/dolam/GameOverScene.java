@@ -4,22 +4,30 @@ import java.awt.Graphics2D;
 
 public class GameOverScene implements Scene {
     private final Game game;
-    private final Anim spin;
+    private Anim spin;
 
     public GameOverScene(Game game) {
         this.game = game;
-        spin = new Anim(game.assets.spin, Config.SPIN_W, Config.SPIN_H,
-            Config.SPIN_ORDER, 0.2);
     }
 
+    /* On refabrique la perso qui tourne : celle qu'on jouait. */
     @Override
     public void enter() {
-        spin.reset();
+        Hero hero = game.hero;
+
+        spin = new Anim(hero.spin, hero.spinW, hero.spinH, hero.spinOrder,
+            0.2);
     }
 
     @Override
     public void update(double dt) {
         spin.update(dt);
+    }
+
+    private double spinX() {
+        double width = game.hero.spinW * game.hero.spinScale;
+
+        return (Config.WIN_W - width) / 2;
     }
 
     @Override
@@ -28,8 +36,8 @@ public class GameOverScene implements Scene {
         Draw.dark(g);
         Draw.image(g, game.assets.oops, Config.OOPS_X, Config.OOPS_Y,
             Config.OOPS_SCALE);
-        Draw.image(g, spin.current(), Config.SPIN_X, Config.SPIN_Y,
-            Config.SPIN_SCALE);
+        Draw.image(g, spin.current(), spinX(), Config.SPIN_Y,
+            game.hero.spinScale);
         game.drawHud(g);
         game.replayBtn.draw(g);
         game.menuBtn.draw(g);

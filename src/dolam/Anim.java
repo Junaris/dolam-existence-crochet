@@ -38,6 +38,11 @@ public class Anim {
         return step;
     }
 
+    /* Une case précise de la planche (pour le saut, choisi à la main). */
+    public BufferedImage frame(int index) {
+        return frames[index];
+    }
+
     public BufferedImage current() {
         if (order == null)
             return frames[step];

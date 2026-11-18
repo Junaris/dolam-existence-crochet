@@ -28,6 +28,6 @@ public class MenuScene implements Scene {
     @Override
     public void click(double x, double y) {
         if (start.contains(x, y))
-            game.start();
+            game.setScene(Game.SceneId.SELECT);
     }
 }

@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
-    public enum SceneId { MENU, PLAY, PAUSE, GAME_OVER, REWARD }
+    public enum SceneId { MENU, SELECT, PLAY, PAUSE, GAME_OVER, REWARD }
 
     final Assets assets;
     final Background background;
     final Player player;
+    final Hero[] heroes;
+    Hero hero;
     final Slime[] slimes = new Slime[Config.NB_SLIMES];
     private final List<Poof> poofs = new ArrayList<>();
     final Font scoreFont;
@@ -29,7 +31,9 @@ public class Game {
     public Game(Assets assets) {
         this.assets = assets;
         background = new Background(assets.background);
-        player = new Player(assets);
+        heroes = new Hero[] {Hero.crochet(assets), Hero.junaris(assets)};
+        hero = heroes[0];
+        player = new Player(hero);
         for (int i = 0; i < slimes.length; i++)
             slimes[i] = new Slime(assets.slimes, Config.WIN_W + i * Config.SLIME_GAP);
         scoreFont = assets.font.deriveFont(32f);
@@ -41,7 +45,8 @@ public class Game {
         menuBtn = new Button(assets.menuButton, Config.BTN_X,
             Config.BTN_BOTTOM_Y, Config.BTN_W, Config.BTN_H);
         scenes = new Scene[] {
-            new MenuScene(this), new PlayScene(this), new PauseScene(this),
+            new MenuScene(this), new SelectScene(this), new PlayScene(this),
+            new PauseScene(this),
             new GameOverScene(this), new RewardScene(this)
         };
     }
@@ -70,6 +75,12 @@ public class Game {
 
     public void key(int code) {
         scenes[current.ordinal()].key(code);
+    }
+
+    /* Choisit le personnage joué (appelé par l'écran de choix). */
+    public void selectHero(int index) {
+        hero = heroes[index];
+        player.setHero(hero);
     }
 
     public void start() {

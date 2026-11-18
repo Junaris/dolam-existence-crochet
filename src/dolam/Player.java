@@ -2,19 +2,34 @@ package dolam;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
 
 public class Player {
-    private final Anim run;
-    private final Anim laser;
+    private static final double JUMP_PHASE = 150;
+
+    private Hero hero;
+    private Anim run;
+    private Anim attack;
+    private Anim jumpAnim;
     private boolean shooting = false;
     private double jumpY = 0;
     private double velocity = 0;
 
-    public Player(Assets assets) {
-        run = new Anim(assets.run, Config.PLAYER_W, Config.PLAYER_H,
-            Config.RUN_ORDER, 0.12);
-        laser = new Anim(assets.laser, Config.LASER_W, Config.PLAYER_H,
-            null, 0.08);
+    public Player(Hero hero) {
+        setHero(hero);
+    }
+
+    public void setHero(Hero hero) {
+        this.hero = hero;
+        run = new Anim(hero.run, hero.runW, Config.PLAYER_H, hero.runOrder,
+            0.12);
+        attack = new Anim(hero.attack, hero.attackW, Config.PLAYER_H, null,
+            hero.attackDelay);
+        jumpAnim = null;
+        if (hero.jump != null)
+            jumpAnim = new Anim(hero.jump, hero.jumpW, Config.PLAYER_H, null,
+                1);
+        reset();
     }
 
     public void reset() {
@@ -51,7 +66,7 @@ public class Player {
         if (shooting)
             return;
         shooting = true;
-        laser.reset();
+        attack.reset();
     }
 
     public void update(double dt) {
@@ -60,20 +75,20 @@ public class Player {
             run.update(dt);
             return;
         }
-        if (laser.update(dt))
+        if (attack.update(dt))
             shooting = false;
     }
 
     public Rectangle2D beam() {
-        int reach = Config.LASER_REACH[laser.getStep()];
+        int reach = hero.reach[attack.getStep()];
 
-        if (!shooting)
+        if (!shooting || reach <= hero.beamStart)
             return null;
         return new Rectangle2D.Double(
-            Config.PLAYER_X + Config.BEAM_START * Config.SCALE,
-            Config.PLAYER_Y + jumpY + Config.BEAM_TOP * Config.SCALE,
-            (reach - Config.BEAM_START) * Config.SCALE,
-            Config.BEAM_HEIGHT * Config.SCALE);
+            Config.PLAYER_X + hero.beamStart * Config.SCALE,
+            Config.PLAYER_Y + jumpY + hero.beamTop * Config.SCALE,
+            (reach - hero.beamStart) * Config.SCALE,
+            hero.beamHeight * Config.SCALE);
     }
 
     public Rectangle2D hitbox() {
@@ -84,10 +99,24 @@ public class Player {
             Config.PLAYER_HIT_H * Config.SCALE);
     }
 
-    public void draw(Graphics2D g) {
-        Anim current = shooting ? laser : run;
+    private int jumpFrame() {
+        if (velocity < -JUMP_PHASE)
+            return 0;
+        if (velocity > JUMP_PHASE)
+            return 2;
+        return 1;
+    }
 
-        Draw.image(g, current.current(), Config.PLAYER_X,
+    private BufferedImage currentImage() {
+        if (shooting)
+            return attack.current();
+        if (jumpAnim != null && jumpY < 0)
+            return jumpAnim.frame(jumpFrame());
+        return run.current();
+    }
+
+    public void draw(Graphics2D g) {
+        Draw.image(g, currentImage(), Config.PLAYER_X,
             Config.PLAYER_Y + jumpY, Config.SCALE);
     }
 }

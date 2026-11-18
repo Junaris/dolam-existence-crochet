@@ -11,11 +11,9 @@ public final class Config {
     public static final double BG_SCALE = 2.1;
     public static final double BG_SPEED = 120.0;
 
-    public static final int PLAYER_W = 29;
     public static final int PLAYER_H = 48;
     public static final double PLAYER_X = 130;
     public static final double PLAYER_Y = 190;
-    public static final int[] RUN_ORDER = {0, 1, 2, 1, 3, 1, 4, 1};
     public static final double JUMP_SPEED = 650;
     public static final double GRAVITY = 1700;
     public static final double BOUNCE_SPEED = 450;
@@ -24,12 +22,6 @@ public final class Config {
     public static final int PLAYER_HIT_Y = 20;
     public static final int PLAYER_HIT_W = 10;
     public static final int PLAYER_HIT_H = 22;
-
-    public static final int LASER_W = 88;
-    public static final int[] LASER_REACH = {47, 49, 85, 49, 47};
-    public static final int BEAM_START = 26;
-    public static final int BEAM_TOP = 19;
-    public static final int BEAM_HEIGHT = 21;
 
     public static final int SLIME_W = 32;
     public static final int SLIME_H = 48;
@@ -66,12 +58,7 @@ public final class Config {
     public static final double OOPS_Y = 0;
     public static final double OOPS_SCALE = 2.5;
 
-    public static final int SPIN_W = 288;
-    public static final int SPIN_H = 384;
-    public static final int[] SPIN_ORDER = {2, 3, 0, 1};
-    public static final double SPIN_X = 346;
     public static final double SPIN_Y = 205;
-    public static final double SPIN_SCALE = 0.375;
 
     public static final int REWARD_STEP = 200;
     public static final int ICON_SIZE = 48;
